@@ -145,6 +145,8 @@ th[data-sort]::after { content: " \21C5"; font-size: 0.7em; color: var(--text-fa
 @media (max-width: 480px) { .bar-row .n { white-space: normal; font-size: 0.85rem; } }
 
 .muted { color: var(--text-dim); font-size: 0.86em; }
+.record-top3 { padding-top: 6px; }
+.top3-label { font-weight: 700; margin: 8px 0 2px; }
 .note { color: var(--text-dim); font-size: 0.9rem; background: var(--bg-alt); border: 1px dashed var(--panel-border); border-radius: 10px; padding: 10px 14px; }
 
 footer.site { border-top: 1px solid var(--panel-border); margin-top: 40px; padding: 20px 0 40px; color: var(--text-faint); font-size: 0.85rem; text-align: center; }
