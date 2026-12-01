@@ -1,0 +1,203 @@
+
+:root {
+  color-scheme: light;
+  --bg: #14213B; --bg-alt: #0E1830; --panel: #1C2B4A; --panel-border: #30436B;
+  --brass: #B8860E; --brass-strong: #8A6400; --brass-on-dark: #E7BE53;
+  --turf: #2E7B52; --brick: #A8402A;
+  --text: #F3ECDA; --text-dim: #C7CEDD; --text-faint: #93A0B8;
+  --shadow: 0 10px 30px rgba(5, 9, 20, 0.35);
+  --radius: 14px;
+  --maxw: 1080px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0A1120; --bg-alt: #070C17; --panel: #121B30; --panel-border: #263150;
+    --brass: #E7BE53; --brass-strong: #F6D27A;
+    --turf: #4FB47D; --brick: #D4664A;
+    --text: #F6F1E4; --text-dim: #A9B2C6; --text-faint: #717C94;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A1120; --bg-alt: #070C17; --panel: #121B30; --panel-border: #263150;
+  --brass: #E7BE53; --brass-strong: #F6D27A;
+  --turf: #4FB47D; --brick: #D4664A;
+  --text: #F6F1E4; --text-dim: #A9B2C6; --text-faint: #717C94;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--bg); }
+html, body { max-width: 100%; overflow-x: hidden; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Source Sans 3", -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .display {
+  font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 600;
+  letter-spacing: 0.01em; line-height: 1.1; color: var(--text);
+}
+h1 { font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 700; margin: 0.2em 0 0.1em; }
+h2 { font-size: clamp(1.3rem, 4vw, 1.8rem); margin: 0 0 0.6em; }
+h3 { font-size: 1.05rem; margin: 0 0 0.4em; }
+a { color: var(--brass-on-dark, var(--brass)); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+header.site {
+  background: var(--bg-alt); border-bottom: 1px solid var(--panel-border);
+  position: sticky; top: 0; z-index: 10;
+}
+/* Mobile: brand and the theme button share row one; the nav strip gets its own full-width
+   row below (there is no width left to also fit seven nav links beside a long title).
+   Wider screens have room for all three in a single row, so they rejoin it. */
+header.site .bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  padding: 10px 16px; max-width: var(--maxw); margin: 0 auto;
+}
+header.site .brand { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 1.05rem; flex: 1 1 auto; order: 1; }
+header.site .brand small { display: block; font-family: "Source Sans 3", sans-serif; font-weight: 400; font-size: 0.66rem; color: var(--text-faint); letter-spacing: 0.03em; }
+#theme-toggle { order: 2; }
+/* Pills that WRAP rather than scroll: every link stays readable at any width, with no
+   horizontal scroll gesture to discover and no JS menu to build. */
+nav.site { order: 3; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+@media (min-width: 720px) {
+  header.site .brand { font-size: 1.15rem; flex: none; }
+  nav.site { order: 2; flex: 1 1 auto; justify-content: flex-end; }
+  #theme-toggle { order: 3; }
+}
+nav.site a {
+  color: var(--text-dim); white-space: nowrap; padding: 7px 11px; border-radius: 8px; font-size: 0.9rem;
+  border: 1px solid var(--panel-border);
+}
+nav.site a.current { color: var(--text); background: var(--panel); border-color: var(--brass); }
+nav.site a:hover { color: var(--text); text-decoration: none; }
+#theme-toggle {
+  background: var(--panel); border: 1px solid var(--panel-border); color: var(--text);
+  border-radius: 8px; width: 34px; height: 34px; cursor: pointer; flex: none; font-size: 1rem;
+}
+
+main { padding: 28px 0 60px; }
+.hero { text-align: center; padding: 10px 0 8px; }
+.tagline { color: var(--text-dim); max-width: 46ch; margin: 0 auto; }
+
+.trophy-banner {
+  background: linear-gradient(180deg, var(--panel), var(--bg-alt));
+  border: 1px solid var(--panel-border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 26px 24px; margin: 22px 0; text-align: center;
+}
+.trophy-banner .eyebrow { color: var(--brass-on-dark, var(--brass)); font-weight: 600; font-size: 0.95rem; }
+.trophy-banner .team { font-family: "Oswald", sans-serif; font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 700; margin: 2px 0; }
+.trophy-banner .meta { color: var(--text-dim); }
+.trophy-banner .score { margin-top: 10px; color: var(--text-faint); font-size: 0.95rem; }
+.trophy-icon { width: 40px; height: 40px; display: inline-block; vertical-align: middle; }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; }
+@media (min-width: 640px) { .grid.tiles { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 560px) { .grid.cards { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+
+.card, .tile {
+  background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.tile .num { font-family: "Oswald", sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--brass-on-dark, var(--brass)); }
+.tile .label { color: var(--text-dim); font-size: 0.86rem; margin-top: 2px; }
+
+.season-card { display: block; }
+.season-card .year { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 1.3rem; }
+.season-card .champ { margin-top: 6px; font-weight: 600; }
+.season-card .sub { color: var(--text-dim); font-size: 0.86rem; }
+.badge { display: inline-block; font-size: 0.74rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 4px; }
+.badge.ok { background: rgba(47,123,82,0.22); color: var(--turf); }
+.badge.live { background: rgba(184,134,14,0.22); color: var(--brass-on-dark, var(--brass)); }
+.badge.warn { background: rgba(168,64,42,0.22); color: var(--brick); }
+
+section.block { margin: 34px 0; }
+section.block > h2 { border-bottom: 1px solid var(--panel-border); padding-bottom: 8px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--panel-border); white-space: nowrap; }
+th { color: var(--text-dim); font-weight: 600; font-size: 0.82rem; text-transform: none; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--text); }
+th[data-sort]::after { content: " \21C5"; font-size: 0.7em; color: var(--text-faint); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--panel-border); border-radius: var(--radius); }
+.table-scroll table { border: none; }
+.table-scroll th:first-child, .table-scroll td:first-child { position: sticky; left: 0; background: var(--panel); }
+
+.record-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--panel-border); flex-wrap: wrap; }
+.record-row:last-child { border-bottom: none; }
+.record-row .who { font-weight: 600; }
+.record-row .amount { font-family: "Oswald", sans-serif; font-weight: 700; color: var(--brass-on-dark, var(--brass)); font-size: 1.1rem; }
+.record-row .ctx { color: var(--text-faint); font-size: 0.85rem; flex-basis: 100%; }
+
+/* One grid for the whole list, so every row shares the same name column, sized to the longest
+   name; a name never runs into its bar (owner 2026-11-30). A very long name ends in "..." and
+   shows in full on hover. */
+.bars { display: grid; grid-template-columns: minmax(6ch, max-content) minmax(40px, 1fr) auto; align-items: center; gap: 8px 10px; margin: 8px 0; }
+.bar-row { display: contents; }
+.bar-row .who { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.bar-row .track { background: var(--bg-alt); border-radius: 6px; height: 14px; overflow: hidden; }
+.bar-row .fill { background: var(--brass-on-dark, var(--brass)); height: 100%; border-radius: 6px 0 0 6px; }
+.bar-row .n { text-align: right; font-weight: 600; white-space: nowrap; }
+@media (max-width: 480px) { .bar-row .n { white-space: normal; font-size: 0.85rem; } }
+
+.muted { color: var(--text-dim); font-size: 0.86em; }
+.note { color: var(--text-dim); font-size: 0.9rem; background: var(--bg-alt); border: 1px dashed var(--panel-border); border-radius: 10px; padding: 10px 14px; }
+
+footer.site { border-top: 1px solid var(--panel-border); margin-top: 40px; padding: 20px 0 40px; color: var(--text-faint); font-size: 0.85rem; text-align: center; }
+
+.sparkline-wrap { overflow-x: auto; }
+.sparkline text { font-family: "Source Sans 3", sans-serif; fill: var(--text-faint); font-size: 10px; }
+.sparkline .line { fill: none; stroke: var(--brass-on-dark, var(--brass)); stroke-width: 2; }
+.sparkline circle.year { fill: var(--panel); stroke: var(--brass-on-dark, var(--brass)); stroke-width: 2; }
+.sparkline circle.champ { fill: var(--brass-on-dark, var(--brass)); stroke: var(--text); stroke-width: 1; }
+
+/* Whole cards that are links: a small lift, a brass edge and a soft shadow on hover or
+   keyboard focus (owner 2026-11-30). Nothing moves for visitors who ask for less motion. */
+a.card-link {
+  display: block; color: var(--text); text-decoration: none;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+a.card-link:hover, a.card-link:focus-visible {
+  text-decoration: none; transform: translateY(-2px) scale(1.01);
+  border-color: var(--brass-on-dark, var(--brass)); box-shadow: 0 8px 22px rgba(5, 9, 20, 0.32);
+}
+.explore-card h3, .season-card .year, .season-card .champ { color: var(--brass-on-dark, var(--brass)); }
+@media (prefers-reduced-motion: reduce) {
+  a.card-link { transition: none; }
+  a.card-link:hover, a.card-link:focus-visible { transform: none; }
+}
+
+/* Current members and past members (owner 2026-11-30). Without JavaScript a visitor sees the
+   current members; the switch, the search and the sort menu appear only when they work. */
+.member-switch, .mgr-controls { display: none; }
+html.js .member-switch { display: inline-flex; align-items: center; gap: 8px; color: var(--text-dim); font-size: 0.9rem; margin: 0 0 12px; cursor: pointer; }
+html.js .mgr-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+.mgr-controls input, .mgr-controls select {
+  background: var(--panel); color: var(--text); border: 1px solid var(--panel-border);
+  border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 0.95rem;
+}
+.mgr-controls input { flex: 1 1 220px; }
+[data-members="all"] { display: none; }
+html.show-past [data-members="all"], html.only-past [data-members="all"] { display: block; }
+html.show-past [data-members="current"], html.only-past [data-members="current"] { display: none; }
+.card.is-past { display: none; }
+html.show-past .card.is-past, html.only-past .card.is-past { display: block; }
+html.only-past .card.is-current { display: none; }
+#mgr-none { display: none; }
+.tag-former { display: inline-block; margin-left: 6px; font-size: 0.72rem; font-weight: 600; color: var(--text-faint); border: 1px solid var(--panel-border); border-radius: 999px; padding: 0 7px; vertical-align: middle; }
+.rank-num { display: inline-block; min-width: 1.6em; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.site-notice { background: rgba(184,134,14,0.14); border-bottom: 1px solid var(--panel-border); color: var(--text-dim); font-size: 0.88rem; text-align: center; padding: 6px 16px; }
+.sparkline .line.live { stroke-dasharray: 4 4; }
+.sparkline circle.live { fill: none; stroke: var(--brass-on-dark, var(--brass)); stroke-width: 2; stroke-dasharray: 3 2; }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--panel); color: var(--text); padding: 8px 12px; z-index: 100; }
+.skip-link:focus { left: 10px; top: 10px; }
+
+@media (max-width: 480px) {
+  table.wide-on-mobile { font-size: 0.85rem; }
+  th, td { padding: 7px 7px; }
+}
